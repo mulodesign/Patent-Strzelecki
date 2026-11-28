@@ -62,7 +62,8 @@ for (const [mode, per] of [['pzss', 2], ['training', 4]]) {
       let use = {};
       const seen = new Map();
       // ostatni test cyklu może sięgnąć do bieżącego cyklu (gdy 2 ostatnie pytania mają wspólny stem/topic) – sprawdzamy cykl bez niego
-      const tests = Math.min(...[...groups.entries()].filter(([, n]) => n >= 4 * per).map(([, n]) => Math.floor(n / per))) - 1;
+      // pierwsza połowa cyklu najmniejszej grupy: pod koniec cyklu wspólne topic/stem mogą wymusić sięgnięcie do bieżącego cyklu
+      const tests = Math.max(2, Math.floor(Math.min(...[...groups.entries()].filter(([, n]) => n >= 4 * per).map(([, n]) => n / per)) / 2));
       for (let n = 0; n < tests; n++) {
         const r = app.run(`pickExam(${JSON.stringify(mode)},${JSON.stringify(use)})`);
         use = r.use;

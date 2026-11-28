@@ -13,6 +13,16 @@ test('pliki MULO są w img/ i są wskazane w index.html z alt="MULO"', () => {
   assert.match(html, /<footer class="foot">.*<span class="mulo-plate"><img src="\.\/img\/mulo-poziome\.svg"[^>]*alt="MULO"><\/span><span>Autor: MULO – pomysły w działaniu<\/span>/);
 });
 
+test('E4: ikona PifPaf z nazwą w stopce i w nagłówku – plik w img/, odwołania względne', () => {
+  assert.ok(existsSync(path.join(ROOT, 'img', 'pifpaf-ikona.png')));
+  assert.match(html, /<h1 class="brand-title"><img class="brand-icon" src="\.\/img\/pifpaf-ikona\.png"/);
+  assert.match(html, /<div class="mulo-foot"><span class="pifpaf-foot"><img src="\.\/img\/pifpaf-ikona\.png"[^>]*alt="PifPaf"><b>PifPaf<\/b><\/span><span class="mulo-plate">/);
+  // wszystkie lokalne zasoby strony podawane względnie (przeniesienie pod inny adres)
+  const local = [...html.matchAll(/(?:src|href)="([^"$']+)"/g)].map(m => m[1]).filter(u => !/^(https?:|mailto:|#)/.test(u));
+  assert.ok(local.length > 0);
+  assert.ok(local.every(u => u.startsWith('./')), 'nie-względne: ' + local.filter(u => !u.startsWith('./')).join(', '));
+});
+
 test('zastrzeżenia w stopce zostały; ikona i manifest PifPaf bez znaku MULO', () => {
   const foot = html.slice(html.indexOf('<footer class="foot">'), html.indexOf('</footer>'));
   assert.ok(foot.includes('nie jest powiązany ani autoryzowany przez PZSS'));
