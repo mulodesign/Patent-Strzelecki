@@ -1,9 +1,12 @@
 // Generator testów: kryterium 3 Etapu A (A4) i kryterium 3 Etapu B (B4 – preferencja „nowe”).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApp, Storage, NO_ANALYTICS } from './harness.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { createApp, Storage, NO_ANALYTICS, ROOT } from './harness.mjs';
 
-const KEYS = ['Prawo', 'Bezpieczeństwo', 'Regulaminy', 'Budowa broni', 'Prawo karne'];
+// E1a: kolejność obszarów jak w arkuszu (regulamin § 19 ust. 1)
+const KEYS = ['Prawo', 'Bezpieczeństwo', 'Budowa broni', 'Regulaminy', 'Prawo karne'];
 const app = createApp({ storage: new Storage(NO_ANALYTICS) });
 const info = ids => app.run(`[${ids.join(',')}].map(i=>({ix:i,id:BANK[i].id,cat:BANK[i].cat,status:statusOf(BANK[i]),stem:BANK[i].stem,topic:BANK[i].topic||null}))`);
 
@@ -137,4 +140,25 @@ test('pytania „wycofane” (np. B04-015) nie trafiają do nauki, fiszek ani te
   assert.ok(wyc.every(i => !active.has(i)));
   let use = {};
   for (let n = 0; n < 300; n++) { const r = app.run(`pickExam('training',${JSON.stringify(use)})`); use = r.use; assert.ok(r.ids.every(i => !wyc.includes(i))); }
+});
+
+test('E1a: test kontrolny – sloty 1–2 Prawo, 3–4 Bezpieczeństwo, 5–6 Budowa, 7–8 Regulaminy, 9–10 Prawo karne; 1–4 tylko zweryfikowane', () => {
+  const verified = new Set(JSON.parse(readFileSync(path.join(ROOT, 'tools', 'zweryfikowane.json'), 'utf8')).ids);
+  let use = {};
+  for (let n = 0; n < 1000; n++) {
+    const r = app.run(`pickExam('pzss',${JSON.stringify(use)})`);
+    use = r.use;
+    const qs = info(r.ids);
+    assert.deepEqual(qs.map(q => q.cat), ['Prawo', 'Prawo', 'Bezpieczeństwo', 'Bezpieczeństwo', 'Budowa broni', 'Budowa broni', 'Regulaminy', 'Regulaminy', 'Prawo karne', 'Prawo karne']);
+    qs.slice(0, 4).forEach(q => assert.ok(verified.has(q.id) && q.status === 'nowe', `slot 1–4 niezweryfikowany: ${q.id}`));
+    const stems = qs.map(q => q.stem).filter(x => x != null), topics = qs.map(q => q.topic).filter(Boolean);
+    assert.equal(new Set(stems).size, stems.length); assert.equal(new Set(topics).size, topics.length);
+  }
+});
+
+test('lista zweryfikowanych w index.html = tools/zweryfikowane.json; wszystkie id istnieją i są „nowe”', () => {
+  const file = JSON.parse(readFileSync(path.join(ROOT, 'tools', 'zweryfikowane.json'), 'utf8')).ids;
+  assert.deepEqual(app.run('[...VERIFIED_IDS]'), file);
+  const info2 = app.run(`[...VERIFIED_IDS].map(id=>{const i=idxOf(id);return i===undefined?null:statusOf(BANK[i])})`);
+  assert.ok(info2.every(s => s === 'nowe'));
 });

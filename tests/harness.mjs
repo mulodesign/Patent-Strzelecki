@@ -47,6 +47,8 @@ export function createApp({ script = currentScript(), storage = new Storage(), n
   const listeners = { document: {}, window: {} };
   const fetchCalls = [];
   const timers = [];
+  const scrolls = [];
+  const dialog = { confirm: true, asked: [] };
   const doc = { _attached: new Map(), _version: 0, _byKey: new Map(), _byKeyVersion: -1, visibilityState: 'visible' };
   const app = makeEl(doc); app.id = 'app';
   const body = makeEl(doc, 'body');
@@ -93,12 +95,12 @@ export function createApp({ script = currentScript(), storage = new Storage(), n
     navigator: {},
     crypto: { randomUUID: () => 'test-uuid-' + Math.random().toString(16).slice(2) },
     fetch: (...a) => { fetchCalls.push(a); return Promise.resolve({ ok: true, status: 200, json: async () => ({}) }); },
-    setTimeout: (f, ms) => { timers.push({ f, ms }); return timers.length; },
-    clearTimeout: () => {},
-    confirm: () => true,
+    setTimeout: (f, ms) => { timers.push({ f, ms, done: false }); return timers.length; },
+    clearTimeout: id => { if (timers[id - 1]) timers[id - 1].done = true; },
+    confirm: msg => { dialog.asked.push(msg); return dialog.confirm; },
     alert: () => {},
     matchMedia: () => ({ matches: false, addEventListener() {} }),
-    scrollTo: () => {},
+    scrollTo: (...a) => { scrolls.push(a); },
     addEventListener: (t, f) => { (listeners.window[t] ||= []).push(f); },
   };
   ctx.window = ctx; ctx.globalThis = ctx;
@@ -113,6 +115,12 @@ export function createApp({ script = currentScript(), storage = new Storage(), n
     show() { doc.visibilityState = 'visible'; (listeners.document.visibilitychange || []).forEach(f => f()); },
     fire: (t, ev = {}) => (listeners.window[t] || []).forEach(f => f(ev)),
     listeners,
+    scrolls, dialog,
+    // uruchamia zaplanowane krótkie timery (np. automatyczne przejście po 250 ms); zegar testu (1000 ms) zostaje
+    runTimers(maxMs = 300) { for (let round = 0; round < 20; round++) { const due = timers.filter(t => !t.done && t.ms <= maxMs); if (!due.length) return; for (const t of due) { t.done = true; t.f(); } } },
+    key(k, target = { tagName: 'BODY' }) { const ev = { key: k, target, preventDefault() {} }; (listeners.document.keydown || []).forEach(f => f(ev)); },
+    click(sel, pred = () => true) { const el = doc.querySelectorAll(sel).find(pred); if (!el) throw new Error('brak elementu ' + sel); el.onclick(); return el; },
+    clickId(id) { const el = doc.getElementById(id); if (!el) throw new Error('brak #' + id); el.onclick(); },
     overlayOpen: () => doc._attached.has('return-overlay'),
     closeOverlay: () => doc._attached.delete('return-overlay'),
     html: () => app.innerHTML,
