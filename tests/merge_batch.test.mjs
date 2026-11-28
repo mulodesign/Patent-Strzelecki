@@ -10,7 +10,7 @@ import { ROOT } from './harness.mjs';
 const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const bank = loadBank(path.join(ROOT, 'index.html'));
 const batch = bank.filter(q => q.id.startsWith('B01-'));            // partia batch-01 w postaci z bazy
-const oldOnly = bank.filter(q => q.status !== 'nowe').map(({ status, ...q }) => q);
+const oldOnly = bank.filter(q => q.status === 'stare').map(({ status, ...q }) => q);
 const lit = extractArrayLiteral(html, 'const BANK=');
 const htmlBefore = html.replace(lit, JSON.stringify(oldOnly));        // baza sprzed wczytania partii
 const clone = x => JSON.parse(JSON.stringify(x));

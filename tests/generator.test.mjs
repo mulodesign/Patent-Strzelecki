@@ -125,5 +125,16 @@ test('kolejność BANK: 235 pytań z v1 na swoich indeksach, nowe na końcu (ana
   ids.slice(0, 235).forEach((id, i) => assert.equal(id, 'Q' + String(i + 1).padStart(4, '0')));
   assert.ok(ids.slice(235).every(id => /^B0\d-\d{3}$/.test(id)));
   // partie w kolejności wczytania
-  assert.deepEqual([...new Set(ids.slice(235).map(id => id.slice(0, 3)))], ['B01', 'B02', 'B03']);
+  const parts = [...new Set(ids.slice(235).map(id => id.slice(0, 3)))];
+  assert.deepEqual(parts, [...parts].sort(), 'partie dopisywane w kolejności numerów');
+  assert.ok(parts.length >= 4);
+});
+
+test('pytania „wycofane” (np. B04-015) nie trafiają do nauki, fiszek ani testów', () => {
+  const wyc = app.run(`BANK.map((q,i)=>statusOf(q)==='wycofane'?i:-1).filter(i=>i>=0)`);
+  assert.ok(wyc.length >= 1);
+  const active = new Set(app.run('activeIx()'));
+  assert.ok(wyc.every(i => !active.has(i)));
+  let use = {};
+  for (let n = 0; n < 300; n++) { const r = app.run(`pickExam('training',${JSON.stringify(use)})`); use = r.use; assert.ok(r.ids.every(i => !wyc.includes(i))); }
 });

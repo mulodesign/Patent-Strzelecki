@@ -1,0 +1,105 @@
+{
+ "_opis": "Mapowanie id -> numer hasła wykazu PZSS; tylko pewność wysoka, pozostałe null. Pole status=wycofane (jedyna dozwolona zmiana statusu) – pytanie wczytane bez zmian treści, ale wyłączone z nauki i testów do czasu poprawionej wersji od czatu. Szczegóły: OD_CLAUDE/pifpaf/mapowanie_batch-04.md",
+ "B04-001": {
+  "stem": 25,
+  "pewnosc": "wysoka"
+ },
+ "B04-002": {
+  "stem": 25,
+  "pewnosc": "wysoka"
+ },
+ "B04-003": {
+  "stem": 25,
+  "pewnosc": "wysoka"
+ },
+ "B04-004": {
+  "stem": 15,
+  "pewnosc": "wysoka"
+ },
+ "B04-005": {
+  "stem": 24,
+  "pewnosc": "wysoka"
+ },
+ "B04-006": {
+  "stem": 24,
+  "pewnosc": "wysoka"
+ },
+ "B04-007": {
+  "stem": 24,
+  "pewnosc": "wysoka"
+ },
+ "B04-008": {
+  "stem": 1,
+  "pewnosc": "wysoka"
+ },
+ "B04-009": {
+  "stem": 27,
+  "pewnosc": "wysoka"
+ },
+ "B04-010": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-011": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-012": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-013": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-014": {
+  "stem": 7,
+  "pewnosc": "wysoka"
+ },
+ "B04-015": {
+  "stem": null,
+  "pewnosc": "niska",
+  "status": "wycofane",
+  "powod": "opcje nie odpowiadają na pytanie (skopiowane z B04-012: odległości zamiast rodzaju napędu); wyjaśnienie wskazuje sprężony gaz – do poprawy przez czat"
+ },
+ "B04-016": {
+  "stem": 14,
+  "pewnosc": "wysoka"
+ },
+ "B04-017": {
+  "stem": 14,
+  "pewnosc": "wysoka"
+ },
+ "B04-018": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-019": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-020": {
+  "stem": null,
+  "pewnosc": "niska"
+ },
+ "B04-021": {
+  "stem": 8,
+  "pewnosc": "wysoka"
+ },
+ "B04-022": {
+  "stem": 8,
+  "pewnosc": "wysoka"
+ },
+ "B04-023": {
+  "stem": 2,
+  "pewnosc": "wysoka"
+ },
+ "B04-024": {
+  "stem": 2,
+  "pewnosc": "wysoka"
+ },
+ "B04-025": {
+  "stem": null,
+  "pewnosc": "niska"
+ }
+}
