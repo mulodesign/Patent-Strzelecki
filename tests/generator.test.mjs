@@ -48,9 +48,8 @@ for (const [mode, per] of [['pzss', 2], ['training', 4]]) {
       for (const q of qs) if (q.status === 'nowe') got[q.cat]++;
     }
     for (const cat of KEYS) assert.equal(got[cat], 1000 * Math.min(per, groups[cat]), `${cat}: nowych ${got[cat]}, oczekiwano ${1000 * Math.min(per, groups[cat])} (grup: ${groups[cat]})`);
-    // po wczytaniu batch-01..03: Prawo, Bezpieczeństwo, Regulaminy – tylko „nowe”; Budowa broni – tylko „stare”
-    assert.equal(groups['Budowa broni'], 0);
-    for (const cat of ['Prawo', 'Bezpieczeństwo', 'Regulaminy']) assert.ok(groups[cat] >= per, cat);
+    // po E2 (dane techniczne z batch-03 → Budowa broni) każdy dział poza Prawem karnym ma pełną pulę „nowe”
+    for (const cat of ['Prawo', 'Bezpieczeństwo', 'Budowa broni', 'Regulaminy']) assert.ok(groups[cat] >= per, cat);
   });
 
   test(`${mode}: w pierwszym cyklu każdej grupy (dział + status) pytania się nie powtarzają – 100 niezależnych startów`, () => {
@@ -86,7 +85,7 @@ test('ACTIVE_STATUSES = [\'stare\'] wyłącza nowe pytania (gotowość na Etap C
   assert.equal(a.run('activeIx().length'), 235);
   a.run(`ACTIVE_STATUSES.splice(0,ACTIVE_STATUSES.length,'nowe')`);
   assert.equal(a.run('activeIx().length'), a.run(`BANK.filter(q=>q.status==='nowe').length`));
-  assert.equal(a.run(`byCat('Budowa broni').length`), 0);
+  assert.equal(a.run(`byCat('Budowa broni').length`), a.run(`BANK.filter(q=>q.status==='nowe'&&q.cat==='Budowa broni').length`));
 });
 
 test('dane syntetyczne ze stem: nigdy dwa pytania z tym samym stem w jednym teście', () => {

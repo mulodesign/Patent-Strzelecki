@@ -73,3 +73,16 @@ test('plik stems może nadpisać topic (decyzja czatu: rozdzielenie B01-033..035
   assert.equal(after.find(q => q.id === 'B01-033').topic, 'porzucenie broni (art. 50)');
   assert.equal(after.find(q => q.id === 'B01-034').topic, 'kary w ustawie');
 });
+
+test('plik stems może nadpisać cat i options (decyzje czatu), a wynik nadal przechodzi bramkę', () => {
+  const b = clone(batch);
+  const q = b[0];
+  const stems = { [q.id]: { stem: null, pewnosc: 'niska', cat: 'Prawo karne', options: [...q.options].map((o, i) => (i === q.answer ? o : o + ' ')) } };
+  const r = mergeBatch({ html: htmlBefore, batch: b, stems });
+  assert.ok(r.ok, (r.problems || []).join(' | '));
+  const after = JSON.parse(extractArrayLiteral(r.html, 'const BANK='));
+  assert.equal(after.find(x => x.id === q.id).cat, 'Prawo karne');
+  // nadpisanie łamiące schemat jest odrzucane
+  const bad = mergeBatch({ html: htmlBefore, batch: clone(batch), stems: { [q.id]: { stem: null, pewnosc: 'niska', cat: 'Inne' } } });
+  assert.equal(bad.ok, false);
+});

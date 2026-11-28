@@ -1,88 +1,109 @@
 {
- "_opis": "Mapowanie id -> numer hasła wykazu PZSS. Zgodnie z decyzją czatu 26.11.2026 wpisywane tylko przy pewności wysokiej; pozostałe null. Pytania ISSF wymagają przeglądu osoby znającej przepisy (Etap C). Szczegóły: OD_CLAUDE/pifpaf/mapowanie_batch-02-03.md",
+ "_opis": "Mapowanie id -> numer hasła wykazu PZSS. Zgodnie z decyzją czatu 26.11.2026 wpisywane tylko przy pewności wysokiej; pozostałe null. Pytania ISSF wymagają przeglądu osoby znającej przepisy (Etap C). Szczegóły: OD_CLAUDE/pifpaf/mapowanie_batch-02-03.md Pole cat (opcjonalne) nadpisuje cat z partii – decyzja czatu 28.11.2026 (E2: dane techniczne broni → Budowa broni, regulamin § 19 ust. 1 pkt 4).",
  "B03-001": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-002": {
   "stem": 103,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-003": {
   "stem": 106,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-004": {
   "stem": 105,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-005": {
   "stem": 101,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-006": {
   "stem": 104,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-007": {
   "stem": 98,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-008": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-009": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-010": {
   "stem": 108,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-011": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-012": {
   "stem": 92,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-013": {
   "stem": 94,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-014": {
   "stem": 90,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-015": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-016": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-017": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-018": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-019": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-020": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-021": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-022": {
   "stem": null,
@@ -134,39 +155,48 @@
  },
  "B03-034": {
   "stem": 99,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-035": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-036": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-037": {
   "stem": 91,
-  "pewnosc": "wysoka"
+  "pewnosc": "wysoka",
+  "cat": "Budowa broni"
  },
  "B03-038": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-039": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-040": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-041": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-042": {
   "stem": null,
-  "pewnosc": "niska"
+  "pewnosc": "niska",
+  "cat": "Budowa broni"
  },
  "B03-043": {
   "stem": null,
