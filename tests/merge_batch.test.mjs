@@ -10,7 +10,7 @@ import { ROOT } from './harness.mjs';
 const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const bank = loadBank(path.join(ROOT, 'index.html'));
 const batch = bank.filter(q => q.id.startsWith('B01-'));            // partia batch-01 w postaci z bazy
-const oldOnly = bank.filter(q => q.status !== 'nowe').map(({ status, ...q }) => q);
+const oldOnly = bank.filter(q => q.status === 'stare').map(({ status, ...q }) => q);
 const lit = extractArrayLiteral(html, 'const BANK=');
 const htmlBefore = html.replace(lit, JSON.stringify(oldOnly));        // baza sprzed wczytania partii
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -72,4 +72,17 @@ test('plik stems może nadpisać topic (decyzja czatu: rozdzielenie B01-033..035
   const after = JSON.parse(extractArrayLiteral(r.html, 'const BANK='));
   assert.equal(after.find(q => q.id === 'B01-033').topic, 'porzucenie broni (art. 50)');
   assert.equal(after.find(q => q.id === 'B01-034').topic, 'kary w ustawie');
+});
+
+test('plik stems może nadpisać cat i options (decyzje czatu), a wynik nadal przechodzi bramkę', () => {
+  const b = clone(batch);
+  const q = b[0];
+  const stems = { [q.id]: { stem: null, pewnosc: 'niska', cat: 'Prawo karne', options: [...q.options].map((o, i) => (i === q.answer ? o : o + ' ')) } };
+  const r = mergeBatch({ html: htmlBefore, batch: b, stems });
+  assert.ok(r.ok, (r.problems || []).join(' | '));
+  const after = JSON.parse(extractArrayLiteral(r.html, 'const BANK='));
+  assert.equal(after.find(x => x.id === q.id).cat, 'Prawo karne');
+  // nadpisanie łamiące schemat jest odrzucane
+  const bad = mergeBatch({ html: htmlBefore, batch: clone(batch), stems: { [q.id]: { stem: null, pewnosc: 'niska', cat: 'Inne' } } });
+  assert.equal(bad.ok, false);
 });

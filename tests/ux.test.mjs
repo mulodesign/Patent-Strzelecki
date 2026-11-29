@@ -52,17 +52,18 @@ test('(a) „Rozpocznij od nowa” jest drugorzędne i oddzielone', () => {
   assert.doesNotMatch(html, /class="btn[^"]*"[^>]*id="return-restart"/);
 });
 
-test('(b) odświeżenie w połowie testu → ten sam test, te same odpowiedzi, czas od startu', () => {
+test('(b) odświeżenie w połowie testu → ten sam test, te same odpowiedzi, czas od startu, widok na 1. pytaniu bez odpowiedzi', () => {
   const storage = new Storage(NO_ANALYTICS);
   const a = createApp({ storage });
   a.run(`state.examMode='pzss';beginExam()`);
   const ids = a.run('state.examIds');
   const start = a.run('state.examStart');
-  // użytkownik klika odpowiedzi w 5 pierwszych pytaniach
+  // użytkownik odpowiada na 5 pierwszych pytań (jedno pytanie naraz, automatyczne przejście)
   for (let i = 0; i < 5; i++) {
     a.advance(30 * 1000);
-    const btn = a.$$('[data-exam]').find(b => b.dataset.exam === String(i) && b.dataset.answer === String(i % 3));
-    btn.onclick();
+    assert.equal(a.run('state.examAt'), i);
+    a.click('[data-exam]', el => el.dataset.exam === String(i) && el.dataset.answer === String(i % 3));
+    a.runTimers();
   }
   a.advance(2 * MIN); // razem 4,5 min od startu
   const b = createApp({ storage, now: a.clock.now });
@@ -71,6 +72,8 @@ test('(b) odświeżenie w połowie testu → ten sam test, te same odpowiedzi, c
   assert.deepEqual(b.run('JSON.parse(JSON.stringify(state.examAnswers))'), { 0: 0, 1: 1, 2: 2, 3: 0, 4: 1 });
   assert.equal(b.run('state.examStart'), start);
   assert.equal(b.run('state.examMode'), 'pzss');
+  assert.equal(b.run('state.examAt'), 5);
+  assert.match(b.html(), /Pytanie 6 z 10/);
   assert.equal(b.$('clock').textContent, '15:30');
   assert.equal(b.overlayOpen(), false, 'wznowiony test bez ekranu powrotu');
 });
@@ -86,7 +89,7 @@ test('(b) odświeżenie po upływie czasu → test zakończony i policzony, stan
   assert.equal(s.attempts.length, 1);
   assert.equal(s.attempts[0].score, 9);
   assert.equal(s.attempts[0].durationSeconds, 20 * 60);
-  assert.match(b.html(), /Cel testu/);
+  assert.match(b.html(), /ZALICZONY/);
   const c = createApp({ storage, now: b.clock.now + MIN });
   assert.equal(c.run('state.page'), 'start', 'po zakończeniu kolejne otwarcie nie wraca do testu');
 });

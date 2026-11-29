@@ -46,9 +46,13 @@ export function mergeBatch({ html, batch, stems = null }) {
     const s = stems && stems[q.id];
     const stem = s && s.stem != null && ['wysoka', 'srednia'].includes(s.pewnosc) ? s.stem : q.stem;
     if (stem !== q.stem) applied.push(q.id);
-    const rec = { ...q, stem, ...(s && typeof s.topic === 'string' && s.topic.trim() ? { topic: s.topic } : {}) };
+    const rec = { ...q, stem, ...(s && typeof s.topic === 'string' && s.topic.trim() ? { topic: s.topic } : {}), ...(s && typeof s.cat === 'string' && s.cat.trim() ? { cat: s.cat } : {}), ...(s && Array.isArray(s.options) && s.options.length === 3 ? { options: s.options } : {}), ...(s && typeof s.q === 'string' && s.q.trim() ? { q: s.q } : {}), ...(s && Number.isInteger(s.answer) ? { answer: s.answer } : {}), ...(s && typeof s.why === 'string' && s.why.trim() ? { why: s.why } : {}), ...(s && s.status === 'wycofane' ? { status: 'wycofane' } : {}) };
+    if (rec.cat !== q.cat) applied.push(q.id + ':cat');
     return Object.fromEntries(V2_FIELDS.map(f => [f, rec[f]]));
   });
+  // nadpisania z pliku stems (topic/cat/options zatwierdzone przez czat) też muszą spełniać bramkę i schemat
+  const post = gateNew(out.filter(q => q.status === 'nowe')), schemaPost = out.flatMap((q, i) => validateV2Record({ ...q, status: q.status === 'wycofane' ? 'nowe' : q.status }, i));
+  if (!post.ok || schemaPost.length) return { ok: false, problems: [...schemaPost, ...post.fails.map(f => 'bramka po nadpisaniach: ' + f)], gate: post };
   const finalBank = [...merged.slice(0, bank.length), ...out];
   const at = html.indexOf(literal);
   return {
