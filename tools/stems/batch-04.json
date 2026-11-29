@@ -1,5 +1,5 @@
 {
- "_opis": "Mapowanie id -> numer hasła wykazu PZSS; tylko pewność wysoka, pozostałe null. Pole status=wycofane (jedyna dozwolona zmiana statusu) – pytanie wczytane bez zmian treści, ale wyłączone z nauki i testów do czasu poprawionej wersji od czatu. Szczegóły: OD_CLAUDE/pifpaf/mapowanie_batch-04.md",
+ "_opis": "Mapowanie id -> numer hasła wykazu PZSS; tylko pewność wysoka, pozostałe null. Pola q/options/answer/why – poprawki zatwierdzone przez czat; pole status=wycofane (jedyna dozwolona zmiana statusu) – pytanie wczytane bez zmian treści, ale wyłączone z nauki i testów do czasu poprawionej wersji od czatu. Szczegóły: OD_CLAUDE/pifpaf/mapowanie_batch-04.md",
  "B04-001": {
   "stem": 25,
   "pewnosc": "wysoka"
@@ -59,8 +59,15 @@
  "B04-015": {
   "stem": null,
   "pewnosc": "niska",
-  "status": "wycofane",
-  "powod": "opcje nie odpowiadają na pytanie (skopiowane z B04-012: odległości zamiast rodzaju napędu); wyjaśnienie wskazuje sprężony gaz – do poprawy przez czat"
+  "q": "Pocisk w broni pneumatycznej w rozumieniu ustawy jest wystrzeliwany w wyniku działania:",
+  "options": [
+   "spalania materiału miotającego",
+   "siły napiętej cięciwy łuku",
+   "sprężonego gazu (np. CO2)"
+  ],
+  "answer": 2,
+  "why": "Art. 8: broń pneumatyczna wystrzeliwuje pocisk w wyniku działania sprężonego gazu. Spalanie materiału miotającego to cecha broni palnej (art. 7), a cięciwa – kuszy (art. 4 ust. 1 pkt 4 lit. b).",
+  "poprawka": "czat 29.11.2026 (DO_CLAUDE/pifpaf/batch-04-poprawka-B04-015.json) – zastępuje błędne opcje z partii; wcześniej status wycofane"
  },
  "B04-016": {
   "stem": 14,

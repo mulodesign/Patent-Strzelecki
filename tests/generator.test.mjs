@@ -134,9 +134,12 @@ test('kolejność BANK: 235 pytań z v1 na swoich indeksach, nowe na końcu (ana
   assert.ok(parts.length >= 4);
 });
 
-test('pytania „wycofane” (np. B04-015) nie trafiają do nauki, fiszek ani testów', () => {
+test('pytania „wycofane” nie trafiają do nauki, fiszek ani testów', () => {
+  // po poprawce B04-015 (29.11) baza nie ma pytań wycofanych – sprawdzamy na kopii z jednym wycofanym pytaniem w każdym dziale
+  const app = createApp({ storage: new Storage(NO_ANALYTICS) });
+  app.run(`KEYS.forEach(c=>{const i=BANK.findIndex(q=>q.cat===c&&q.status==='nowe');if(i>=0)BANK[i].status='wycofane'})`);
   const wyc = app.run(`BANK.map((q,i)=>statusOf(q)==='wycofane'?i:-1).filter(i=>i>=0)`);
-  assert.ok(wyc.length >= 1);
+  assert.ok(wyc.length >= 4);
   const active = new Set(app.run('activeIx()'));
   assert.ok(wyc.every(i => !active.has(i)));
   let use = {};

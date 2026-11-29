@@ -46,7 +46,7 @@ export function mergeBatch({ html, batch, stems = null }) {
     const s = stems && stems[q.id];
     const stem = s && s.stem != null && ['wysoka', 'srednia'].includes(s.pewnosc) ? s.stem : q.stem;
     if (stem !== q.stem) applied.push(q.id);
-    const rec = { ...q, stem, ...(s && typeof s.topic === 'string' && s.topic.trim() ? { topic: s.topic } : {}), ...(s && typeof s.cat === 'string' && s.cat.trim() ? { cat: s.cat } : {}), ...(s && Array.isArray(s.options) && s.options.length === 3 ? { options: s.options } : {}), ...(s && s.status === 'wycofane' ? { status: 'wycofane' } : {}) };
+    const rec = { ...q, stem, ...(s && typeof s.topic === 'string' && s.topic.trim() ? { topic: s.topic } : {}), ...(s && typeof s.cat === 'string' && s.cat.trim() ? { cat: s.cat } : {}), ...(s && Array.isArray(s.options) && s.options.length === 3 ? { options: s.options } : {}), ...(s && typeof s.q === 'string' && s.q.trim() ? { q: s.q } : {}), ...(s && Number.isInteger(s.answer) ? { answer: s.answer } : {}), ...(s && typeof s.why === 'string' && s.why.trim() ? { why: s.why } : {}), ...(s && s.status === 'wycofane' ? { status: 'wycofane' } : {}) };
     if (rec.cat !== q.cat) applied.push(q.id + ':cat');
     return Object.fromEntries(V2_FIELDS.map(f => [f, rec[f]]));
   });
